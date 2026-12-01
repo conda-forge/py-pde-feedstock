@@ -1,3 +1,5 @@
+DOCKER_PLATFORM:
+- linux/amd64
 channel_sources:
 - conda-forge
 channel_targets:
@@ -5,6 +7,6 @@ channel_targets:
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
 python_min:
-- '3.12'
+- '3.11'
 python_not_yet_supported:
 - '3.16'
