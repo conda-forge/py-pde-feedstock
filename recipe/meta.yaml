@@ -28,7 +28,6 @@ requirements:
     - ipywidgets >=8
     - jax >=0.7
     - matplotlib-base >=3.1
-    - mlx >=0.32  # [osx and arm64]
     - numba >=0.59
     - numpy >=2
     - pandas >=2
