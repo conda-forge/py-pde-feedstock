@@ -7,6 +7,4 @@ channel_targets:
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
 python_min:
-- '3.12'
-python_not_yet_supported:
-- '3.16'
+- '3.11'
