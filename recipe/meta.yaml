@@ -20,7 +20,8 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools_scm
+    - setuptools >=61
+    - setuptools-scm >=6.2
   run:
     - av >=12
     - h5py >=2.10
@@ -32,7 +33,7 @@ requirements:
     - numpy >=2
     - pandas >=2
     - python >={{ python_min }},<{{ python_not_yet_supported }}
-    - rocket-fft >=0.24
+    - rocket-fft >=0.2.4
     - scipy >=1.10
     - sympy >=1.9
     - tqdm >=4.66
