@@ -1,5 +1,5 @@
 {% set name = "py-pde" %}
-{% set version = "0.61.0" %}
+{% set version = "0.62.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/py_pde-{{ version }}.tar.gz
-  sha256: df3417f521b0a7da11206bc4119f6e61350fc2bcaf3c6d78256c7d8ad16c0d0f
+  sha256: 9d7482cc8376d91d11066147d0c9e69254dd0943cfd499859fdb4c37a945f681
 
 build:
   noarch: python
