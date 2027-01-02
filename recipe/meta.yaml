@@ -12,7 +12,7 @@ source:
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install --no-deps . -vvv
-  number: 0
+  number: 1
 
 requirements:
   host:
@@ -20,18 +20,21 @@ requirements:
     - pip
     - setuptools_scm
   run:
-    - ffmpeg
+    - av >=12
     - h5py >=2.10
+    - ipython >=8
     - ipywidgets >=8
+    - jax >=0.7
     - matplotlib-base >=3.1
+    - mlx >=0.32  # [osx and arm64]
     - numba >=0.59
-    - numpy >=1.22
+    - numpy >=2
     - pandas >=2
     - python >={{ python_min }},<{{ python_not_yet_supported }}
+    - rocket-fft >=0.24
     - scipy >=1.10
     - sympy >=1.9
     - tqdm >=4.66
-    - typing_extensions >=4.10
 
 test:
   requires:
@@ -45,7 +48,6 @@ test:
     - pde.solvers
     - pde.storage
     - pde.visualization
-    - pde.tools.numba
   commands:
     - pip check
     # Check whether the pip version is reported correctly
@@ -58,12 +60,13 @@ about:
   license_file: LICENSE
   doc_url: https://py-pde.readthedocs.io
   description: |
-    py-pde is a Python package for solving partial differential equations (PDEs).
-    The package provides classes for grids on which scalar and tensor fields can be defined.
-    The associated differential operators are computed using a numba-compiled implementation of finite differences.
-    This allows defining, inspecting, and solving typical PDEs that appear for instance in the study of dynamical systems in physics.
-    The focus of the package lies on easy usage to explore the behavior of PDEs.
-    However, core computations can be compiled transparently using numba for speed.
+    `py-pde` is a Python package for solving partial differential equations (PDEs). 
+    The package provides classes for grids on which scalar and tensor fields can be
+    defined. The associated differential operators are computed using finite differences,
+    which allows defining, inspecting, and solving typical PDEs that appear for instance in
+    the study of dynamical systems in physics. The focus of the package lies on easy usage
+    to explore the behavior of PDEs. However, core computations can be compiled
+    transparently using `numba`, `jax`, `torch`, or `mlx` for speed.
 
 extra:
   recipe-maintainers:
